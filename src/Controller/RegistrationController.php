@@ -35,7 +35,7 @@ class RegistrationController extends AbstractController
                 $topSecret .= random_int(0, 9);
                 $i++;
             }
-            $user->setTotpSecret($topSecret);
+            $user->setTopSecret($topSecret);
             $user->setIs2faEnabled(false);
 
             $entityManager->persist($user);
