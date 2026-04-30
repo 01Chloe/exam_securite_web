@@ -41,7 +41,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?bool $is_2fa_enabled = null;
 
     #[ORM\Column]
-    private ?int $totp_secret = null;
+    private ?string $totp_secret = null;
 
     public function getId(): ?int
     {
@@ -113,7 +113,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function __serialize(): array
     {
         $data = (array) $this;
-        $data["\0".self::class."\0password"] = hash('crc32c', $this->password);
+        $data["\0".self::class."\0password"] = hash('bcrypt', $this->password);
 
         return $data;
     }
@@ -142,12 +142,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getTotpSecret(): ?int
+    public function getTotpSecret(): ?string
     {
         return $this->totp_secret;
     }
 
-    public function setTotpSecret(int $totp_secret): static
+    public function setTotpSecret(string $totp_secret): static
     {
         $this->totp_secret = $totp_secret;
 
