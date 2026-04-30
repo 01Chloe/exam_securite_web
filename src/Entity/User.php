@@ -41,7 +41,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?bool $is_2fa_enabled = null;
 
     #[ORM\Column]
-    private ?string $totp_secret = null;
+    private ?string $top_secret = null;
 
     public function getId(): ?int
     {
@@ -142,14 +142,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getTotpSecret(): ?string
+    public function getTopSecret(): ?string
     {
-        return $this->totp_secret;
+        return $this->top_secret;
     }
 
-    public function setTotpSecret(string $totp_secret): static
+    public function setTopSecret(string $top_secret): static
     {
-        $this->totp_secret = $totp_secret;
+        $this->top_secret = $top_secret;
 
         return $this;
     }
